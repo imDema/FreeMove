@@ -31,7 +31,9 @@ namespace FreeMove
     public partial class ProgressDialog : Form
     {
         private bool cancellable = true;
-        public bool Cancellable {
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Content)]
+        public bool Cancellable
+        {
             get => cancellable;
             set
             {
@@ -41,6 +43,7 @@ namespace FreeMove
         }
 
         private const int BAR_RESOLUTION = 1024;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Content)]
         public string Message
         {
             set => label_Message.Text = value;
@@ -50,7 +53,7 @@ namespace FreeMove
         public ProgressDialog(string message)
         {
             InitializeComponent();
-            
+
             Message = message;
             progressBar1.Maximum = BAR_RESOLUTION;
             progressBar1.Value = 0;
@@ -65,16 +68,16 @@ namespace FreeMove
 
         public void UpdateProgress(IO.IOOperation.ProgressChangedEventArgs e)
         {
-            if(IsHandleCreated)
-            label_Progress?.BeginInvoke(new Action(() =>
-            {
-                float percentage = ((float)e.Progress / e.Max);
-                label_Progress.Text = e.Progress == e.Max ? "Finishing..." : $"{e.Progress}/{e.Max}";
-                if (e.Progress == e.Max)
-                    Cancellable = false;
-                // label_Progress.Text = $"{percentage*100f, 3:0.0}%";
-                progressBar1.Value = (int)(percentage * BAR_RESOLUTION + 0.5f);
-            }));
+            if (IsHandleCreated)
+                label_Progress?.BeginInvoke(new Action(() =>
+                {
+                    float percentage = ((float)e.Progress / e.Max);
+                    label_Progress.Text = e.Progress == e.Max ? "Finishing..." : $"{e.Progress}/{e.Max}";
+                    if (e.Progress == e.Max)
+                        Cancellable = false;
+                    // label_Progress.Text = $"{percentage*100f, 3:0.0}%";
+                    progressBar1.Value = (int)(percentage * BAR_RESOLUTION + 0.5f);
+                }));
         }
     }
 }

@@ -55,7 +55,7 @@ namespace FreeMove
                 //If there is an update show the update dialog
                 if (updater != null) updater.ShowDialog();
             }
-            switch(Settings.PermCheck)
+            switch (Settings.PermCheck)
             {
                 case Settings.PermissionCheckLevel.None:
                     noneToolStripMenuItem.Checked = true;
@@ -84,7 +84,7 @@ namespace FreeMove
             {
                 IOHelper.CheckDirectories(source, destination, safeMode);
             }
-            catch(AggregateException ae)
+            catch (AggregateException ae)
             {
                 var msg = "";
                 foreach (var ex in ae.InnerExceptions)
@@ -197,7 +197,7 @@ namespace FreeMove
                     if (DialogResult.Yes == MessageBox.Show(this, "Are you sure you want to cancel?", "Cancel confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2))
                     {
                         moveOp.Cancel();
-                        progressDialog.BeginInvoke(new Action(() =>  progressDialog.Cancellable = false));
+                        progressDialog.BeginInvoke(new Action(() => progressDialog.Cancellable = false));
                     }
                 };
 
@@ -239,7 +239,7 @@ namespace FreeMove
         {
             textBox_From.Text = "";
             textBox_To.Text = "";
-            textBox_From.Focus();   
+            textBox_From.Focus();
         }
 
         public static void Unauthorized(Exception ex)
@@ -326,7 +326,7 @@ namespace FreeMove
 
         private void AboutToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            string msg = String.Format(Properties.Resources.AboutContent, System.Diagnostics.FileVersionInfo.GetVersionInfo(System.Reflection.Assembly.GetExecutingAssembly().Location).FileVersion);
+            string msg = String.Format(Properties.Resources.AboutContent, System.Diagnostics.FileVersionInfo.GetVersionInfo(System.AppContext.BaseDirectory).FileVersion);
             MessageBox.Show(msg, "About FreeMove");
         }
 

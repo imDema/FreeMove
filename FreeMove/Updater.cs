@@ -43,7 +43,7 @@ namespace FreeMove
         {
             this.Silent = Silent;
             Assembly assembly = Assembly.GetExecutingAssembly();
-            this.CurrentVersion = System.Diagnostics.FileVersionInfo.GetVersionInfo(assembly.Location).FileVersion;
+            this.CurrentVersion = System.Diagnostics.FileVersionInfo.GetVersionInfo(System.Reflection.Assembly.GetExecutingAssembly().Location).FileVersion;
             InitializeComponent();
         }
 
@@ -65,7 +65,10 @@ namespace FreeMove
                 }
                 else
                 {
-                    label1.Text = "There are no updates available";
+                    if (System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(System.Runtime.InteropServices.OSPlatform.Windows))
+                    {
+                        label1.Text = "There are no updates available";
+                    }
                     progressBar1.Dispose();
                     button_Ok.Enabled = true;
                     button_Ok.Click += delegate { Dispose(); };
@@ -75,7 +78,10 @@ namespace FreeMove
             {
                 if (ex.Message == Properties.Resources.GitHubErrorMessage || ex is WebException)
                 {
-                    label1.Text = Properties.Resources.GitHubErrorMessage;
+                    if (System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(System.Runtime.InteropServices.OSPlatform.Windows))
+                    {
+                        label1.Text = Properties.Resources.GitHubErrorMessage;
+                    }
                     progressBar1.Dispose();
                     button_Ok.Enabled = true;
                     button_Ok.Click += delegate { Dispose(); };
@@ -87,23 +93,29 @@ namespace FreeMove
         private void ShowUpdate()
         {
             progressBar1.Dispose();
-            label1.Font = new Font("Lucida Console", label1.Font.Size);
+            if (System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(System.Runtime.InteropServices.OSPlatform.Windows))
+            {
+                label1.Font = new Font("Lucida Console", label1.Font.Size);
+            }
             label1.Text = String.Format($"New version available\n\nCurrent Version: {CurrentVersion}\nLatest Version:  {NewVersion}\n\nOpen the download page?");
             button_Cancel.Enabled = true;
             button_Cancel.Click += delegate { Dispose(); };
 
             button_Ok.Enabled = true;
-            button_Ok.Click += delegate { System.Diagnostics.Process.Start("https://github.com/ImDema/FreeMove/releases/latest"); Dispose(); };
+            if (System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(System.Runtime.InteropServices.OSPlatform.Windows))
+            {
+                button_Ok.Click += delegate { System.Diagnostics.Process.Start("https://github.com/ImDema/FreeMove/releases/latest"); Dispose(); };
+            }
         }
 
         public async Task<bool> CheckGitHub()
         {
-            System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls13;
+            // ServicePointManager is obsolete, using HttpClient instead
             Stream ResponseStream = await GetGitHubStreamAsync();
 
             TextReader Reader = new StreamReader(ResponseStream);
             const string pattern = "\"tag_name\":\"([0-9.]{5,9})\"";
-            NewVersion = Regex.Match(Reader.ReadToEnd(), pattern,RegexOptions.Multiline).Groups[1].Value;
+            NewVersion = Regex.Match(Reader.ReadToEnd(), pattern, RegexOptions.Multiline).Groups[1].Value;
 
             if (NewVersion == "") throw new Exception(Properties.Resources.GitHubErrorMessage);
             return CurrentVersion != NewVersion;

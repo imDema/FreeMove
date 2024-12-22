@@ -19,6 +19,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Runtime.Versioning;
 
 namespace FreeMove
 {
@@ -28,6 +29,7 @@ namespace FreeMove
         /// Punto di ingresso principale dell'applicazione.
         /// </summary>
         [STAThread]
+        [SupportedOSPlatform("windows")]
         static void Main()
         {
             Application.EnableVisualStyles();
