@@ -1,4 +1,4 @@
-﻿// FreeMove -- Move directories without breaking shortcuts or installations 
+﻿﻿// FreeMove -- Move directories without breaking shortcuts or installations 
 //    Copyright(C) 2020  Luca De Martini
 
 //    This program is free software: you can redistribute it and/or modify
@@ -80,7 +80,7 @@ namespace FreeMove
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(63, 13);
             this.label1.TabIndex = 0;
-            this.label1.Text = "Move From:";
+            this.label1.Text = "移动自：";
             // 
             // textBox_From
             // 
@@ -95,7 +95,7 @@ namespace FreeMove
             this.button_BrowseFrom.Name = "button_BrowseFrom";
             this.button_BrowseFrom.Size = new System.Drawing.Size(75, 23);
             this.button_BrowseFrom.TabIndex = 2;
-            this.button_BrowseFrom.Text = "Browse...";
+            this.button_BrowseFrom.Text = "浏览...";
             this.button_BrowseFrom.UseVisualStyleBackColor = true;
             this.button_BrowseFrom.Click += new System.EventHandler(this.Button_BrowseFrom_Click);
             // 
@@ -105,7 +105,7 @@ namespace FreeMove
             this.button_BrowseTo.Name = "button_BrowseTo";
             this.button_BrowseTo.Size = new System.Drawing.Size(75, 23);
             this.button_BrowseTo.TabIndex = 4;
-            this.button_BrowseTo.Text = "Browse...";
+            this.button_BrowseTo.Text = "浏览...";
             this.button_BrowseTo.UseVisualStyleBackColor = true;
             this.button_BrowseTo.Click += new System.EventHandler(this.Button_BrowseTo_Click);
             // 
@@ -123,7 +123,7 @@ namespace FreeMove
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(23, 13);
             this.label2.TabIndex = 3;
-            this.label2.Text = "To:";
+            this.label2.Text = "移动到：";
             // 
             // folderBrowserDialog1
             // 
@@ -135,7 +135,7 @@ namespace FreeMove
             this.button_Move.Name = "button_Move";
             this.button_Move.Size = new System.Drawing.Size(75, 23);
             this.button_Move.TabIndex = 6;
-            this.button_Move.Text = "Move";
+            this.button_Move.Text = "移动";
             this.button_Move.UseVisualStyleBackColor = true;
             this.button_Move.Click += new System.EventHandler(this.Button_Move_Click);
             // 
@@ -146,7 +146,7 @@ namespace FreeMove
             this.chkBox_originalHidden.Name = "chkBox_originalHidden";
             this.chkBox_originalHidden.Size = new System.Drawing.Size(154, 17);
             this.chkBox_originalHidden.TabIndex = 5;
-            this.chkBox_originalHidden.Text = "Set original folder to hidden";
+            this.chkBox_originalHidden.Text = "将原文件夹设为隐藏";
             this.chkBox_originalHidden.UseVisualStyleBackColor = true;
             // 
             // button_Close
@@ -155,7 +155,7 @@ namespace FreeMove
             this.button_Close.Name = "button_Close";
             this.button_Close.Size = new System.Drawing.Size(75, 23);
             this.button_Close.TabIndex = 7;
-            this.button_Close.Text = "Close";
+            this.button_Close.Text = "关闭";
             this.button_Close.UseVisualStyleBackColor = true;
             this.button_Close.Click += new System.EventHandler(this.Button_Close_Click);
             // 
@@ -179,7 +179,7 @@ namespace FreeMove
             this.safeModeToolStripMenuItem});
             this.settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
             this.settingsToolStripMenuItem.Size = new System.Drawing.Size(61, 20);
-            this.settingsToolStripMenuItem.Text = "Settings";
+            this.settingsToolStripMenuItem.Text = "设置";
             // 
             // checkForUpdateToolStripMenuItem
             // 
@@ -188,20 +188,20 @@ namespace FreeMove
             this.checkOnProgramStartToolStripMenuItem});
             this.checkForUpdateToolStripMenuItem.Name = "checkForUpdateToolStripMenuItem";
             this.checkForUpdateToolStripMenuItem.Size = new System.Drawing.Size(166, 22);
-            this.checkForUpdateToolStripMenuItem.Text = "Check for update";
+            this.checkForUpdateToolStripMenuItem.Text = "检查更新";
             // 
             // checkNowToolStripMenuItem
             // 
             this.checkNowToolStripMenuItem.Name = "checkNowToolStripMenuItem";
             this.checkNowToolStripMenuItem.Size = new System.Drawing.Size(199, 22);
-            this.checkNowToolStripMenuItem.Text = "Check now";
+            this.checkNowToolStripMenuItem.Text = "立即检查";
             this.checkNowToolStripMenuItem.Click += new System.EventHandler(this.CheckNowToolStripMenuItem_Click);
             // 
             // checkOnProgramStartToolStripMenuItem
             // 
             this.checkOnProgramStartToolStripMenuItem.Name = "checkOnProgramStartToolStripMenuItem";
             this.checkOnProgramStartToolStripMenuItem.Size = new System.Drawing.Size(199, 22);
-            this.checkOnProgramStartToolStripMenuItem.Text = "Check on program start";
+            this.checkOnProgramStartToolStripMenuItem.Text = "程序启动时检查";
             this.checkOnProgramStartToolStripMenuItem.Click += new System.EventHandler(this.CheckOnProgramStartToolStripMenuItem_Click);
             // 
             // PermissionCheckToolStripMenuItem
@@ -212,13 +212,13 @@ namespace FreeMove
             this.fullToolStripMenuItem});
             this.PermissionCheckToolStripMenuItem.Name = "PermissionCheckToolStripMenuItem";
             this.PermissionCheckToolStripMenuItem.Size = new System.Drawing.Size(166, 22);
-            this.PermissionCheckToolStripMenuItem.Text = "Permission check";
+            this.PermissionCheckToolStripMenuItem.Text = "权限检查";
             // 
             // noneToolStripMenuItem
             // 
             this.noneToolStripMenuItem.Name = "noneToolStripMenuItem";
             this.noneToolStripMenuItem.Size = new System.Drawing.Size(103, 22);
-            this.noneToolStripMenuItem.Text = "None";
+            this.noneToolStripMenuItem.Text = "无";
             this.noneToolStripMenuItem.ToolTipText = "Don\'t check any file before moving";
             this.noneToolStripMenuItem.Click += new System.EventHandler(this.NoneToolStripMenuItem_Click);
             // 
@@ -228,7 +228,7 @@ namespace FreeMove
             this.fastToolStripMenuItem.CheckState = System.Windows.Forms.CheckState.Checked;
             this.fastToolStripMenuItem.Name = "fastToolStripMenuItem";
             this.fastToolStripMenuItem.Size = new System.Drawing.Size(103, 22);
-            this.fastToolStripMenuItem.Text = "Fast";
+            this.fastToolStripMenuItem.Text = "快速";
             this.fastToolStripMenuItem.ToolTipText = "Check all .exe and .dll files before moving";
             this.fastToolStripMenuItem.Click += new System.EventHandler(this.FastToolStripMenuItem_Click);
             // 
@@ -236,7 +236,7 @@ namespace FreeMove
             // 
             this.fullToolStripMenuItem.Name = "fullToolStripMenuItem";
             this.fullToolStripMenuItem.Size = new System.Drawing.Size(103, 22);
-            this.fullToolStripMenuItem.Text = "Full";
+            this.fullToolStripMenuItem.Text = "完整";
             this.fullToolStripMenuItem.ToolTipText = "Check all files before moving";
             this.fullToolStripMenuItem.Click += new System.EventHandler(this.FullToolStripMenuItem_Click);
             // 
@@ -246,7 +246,7 @@ namespace FreeMove
             this.safeModeToolStripMenuItem.CheckState = System.Windows.Forms.CheckState.Checked;
             this.safeModeToolStripMenuItem.Name = "safeModeToolStripMenuItem";
             this.safeModeToolStripMenuItem.Size = new System.Drawing.Size(166, 22);
-            this.safeModeToolStripMenuItem.Text = "Safe mode";
+            this.safeModeToolStripMenuItem.Text = "安全模式";
             this.safeModeToolStripMenuItem.Click += new System.EventHandler(this.SafeModeToolStripMenuItem_Click);
             // 
             // infoToolStripMenuItem
@@ -258,13 +258,13 @@ namespace FreeMove
             this.infoToolStripMenuItem.Name = "infoToolStripMenuItem";
             this.infoToolStripMenuItem.RightToLeft = System.Windows.Forms.RightToLeft.No;
             this.infoToolStripMenuItem.Size = new System.Drawing.Size(40, 20);
-            this.infoToolStripMenuItem.Text = "Info";
+            this.infoToolStripMenuItem.Text = "信息";
             // 
             // reportAnIssueToolStripMenuItem
             // 
             this.reportAnIssueToolStripMenuItem.Name = "reportAnIssueToolStripMenuItem";
             this.reportAnIssueToolStripMenuItem.Size = new System.Drawing.Size(154, 22);
-            this.reportAnIssueToolStripMenuItem.Text = "Report an Issue";
+            this.reportAnIssueToolStripMenuItem.Text = "报告问题";
             this.reportAnIssueToolStripMenuItem.Click += new System.EventHandler(this.ReportAnIssueToolStripMenuItem_Click);
             // 
             // gitHubToolStripMenuItem
@@ -278,7 +278,7 @@ namespace FreeMove
             // 
             this.aboutToolStripMenuItem.Name = "aboutToolStripMenuItem";
             this.aboutToolStripMenuItem.Size = new System.Drawing.Size(154, 22);
-            this.aboutToolStripMenuItem.Text = "About";
+            this.aboutToolStripMenuItem.Text = "关于";
             this.aboutToolStripMenuItem.Click += new System.EventHandler(this.AboutToolStripMenuItem_Click);
             // 
             // chkBox_createDest
@@ -290,7 +290,7 @@ namespace FreeMove
             this.chkBox_createDest.Name = "chkBox_createDest";
             this.chkBox_createDest.Size = new System.Drawing.Size(140, 17);
             this.chkBox_createDest.TabIndex = 9;
-            this.chkBox_createDest.Text = "Create destination folder";
+            this.chkBox_createDest.Text = "创建目标文件夹";
             this.chkBox_createDest.UseVisualStyleBackColor = true;
             // 
             // Form1
@@ -352,4 +352,3 @@ namespace FreeMove
         public System.Windows.Forms.CheckBox chkBox_createDest;
     }
 }
-
