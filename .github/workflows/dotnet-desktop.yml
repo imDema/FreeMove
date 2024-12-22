@@ -16,31 +16,27 @@ jobs:
 
     runs-on: windows-latest
 
-    env:
-      Project_Name: FreeMove
-      Target: net6.0-windows
-
     steps:
     - name: Checkout code
       uses: actions/checkout@v3
-      with:
-        fetch-depth: 0
 
-    - name: Install .NET Core SDK
+    - name: Setup .NET Core SDK
       uses: actions/setup-dotnet@v3
       with:
         dotnet-version: 6.0.x
 
+    - name: List .NET SDKs
+      run: dotnet --list-sdks
+
     - name: Build and publish solution
-      run: |
-        dotnet publish -c Release -r ${{ matrix.runtime }} ./FreeMove.sln
+      run: dotnet publish -c Release -r ${{ matrix.runtime }} ./FreeMove.csproj
 
     - name: List publish directory contents
       run: |
-        ls ./FreeMove/bin/Release/${{ env.Target }}/${{ matrix.runtime }}/publish
+        ls ./FreeMove/bin/Release/net6.0-windows/${{ matrix.runtime }}/publish
 
     - name: Upload build artifacts
       uses: actions/upload-artifact@v3
       with:
-        name: ${{ env.Project_Name }}_${{ matrix.runtime }}.exe
-        path: ./FreeMove/bin/Release/${{ env.Target }}/${{ matrix.runtime }}/publish/${{ env.Project_Name }}.exe
+        name: FreeMove_${{ matrix.runtime }}.exe
+        path: ./FreeMove/bin/Release/net6.0-windows/${{ matrix.runtime }}/publish/FreeMove.exe
