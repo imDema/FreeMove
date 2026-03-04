@@ -1,0 +1,164 @@
+name: Build Beta & Release
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      create_release:
+        description: '创建 Release (勾选后需填写标签)'
+        required: false
+        default: false
+        type: boolean
+      release_tag:
+        description: 'Release 标签 (例如: v1.2.3)'
+        required: false
+        type: string
+      release_name:
+        description: 'Release 名称 (留空则使用标签)'
+        required: false
+        type: string
+      prerelease:
+        description: '标记为预发布版本'
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        runtime: [win-x64, win-x86]
+    runs-on: windows-latest
+    
+    env:
+      Project_Name: FreeMove
+      Target: net48
+      
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '6.0.x' # Use .NET 6.0 SDK to build net48 project
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Determine Build Configuration
+        id: config
+        shell: bash
+        run: |
+          if [[ "${{ github.event.inputs.create_release }}" == "true" ]]; then
+            echo "BUILD_CONFIG=Release" >> $GITHUB_ENV
+            echo "ARTIFACT_NAME=release" >> $GITHUB_ENV
+          else
+            echo "BUILD_CONFIG=Debug" >> $GITHUB_ENV
+            echo "ARTIFACT_NAME=debug" >> $GITHUB_ENV
+          fi
+
+      - name: Build and Publish
+        run: dotnet publish ${{ env.Project_Name }}/${{ env.Project_Name }}.csproj -c ${{ env.BUILD_CONFIG }} -r ${{ matrix.runtime }} --self-contained false /p:PublishSingleFile=false
+
+      - name: Prepare and Zip Artifacts
+        shell: pwsh
+        run: |
+          $publishPath = "${{ env.Project_Name }}/bin/${{ env.BUILD_CONFIG }}/${{ env.Target }}/${{ matrix.runtime }}/publish"
+          $zipName = "${{ env.Project_Name }}-${{ matrix.runtime }}-${{ env.ARTIFACT_NAME }}.zip"
+          Compress-Archive -Path "$publishPath/*" -DestinationPath "$zipName"
+          echo "ZIP_PATH=$zipName" >> $env:GITHUB_ENV
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.Project_Name }}-${{ matrix.runtime }}-${{ env.ARTIFACT_NAME }}
+          path: ${{ env.Project_Name }}-${{ matrix.runtime }}-${{ env.ARTIFACT_NAME }}.zip
+          retention-days: 30
+
+  release:
+    needs: build
+    if: github.event.inputs.create_release == 'true' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository (with full history)
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Validate release inputs
+        run: |
+          if [[ -z "${{ github.event.inputs.release_tag }}" ]]; then
+            echo "❌ 错误: 创建 Release 时必须提供 release_tag"
+            exit 1
+          fi
+          if [[ ! "${{ github.event.inputs.release_tag }}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+ ]]; then
+            echo "❌ 错误: 标签格式不正确，请使用 vX.Y.Z 格式（例如 v1.2.3）"
+            exit 1
+          fi
+          if git tag --list | grep -q "^${{ github.event.inputs.release_tag }}$"; then
+            echo "❌ 错误: 标签 ${{ github.event.inputs.release_tag }} 已存在"
+            exit 1
+          fi
+
+      - name: Configure Git
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+
+      - name: Install git-cliff
+        uses: taiki-e/install-action@v2
+        with:
+          tool: git-cliff
+
+      - name: Generate release notes
+        id: changelog
+        run: |
+          PREVIOUS_TAG=$(git tag --sort=-version:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+' | head -1)
+          if [ -z "$PREVIOUS_TAG" ]; then
+            echo "📝 首个版本，生成所有提交的更新日志"
+            git-cliff --unreleased --output RELEASE_NOTES.md
+          else
+            echo "📝 生成从 $PREVIOUS_TAG 到当前提交的更新日志"
+            git-cliff ${PREVIOUS_TAG}..HEAD --unreleased --output RELEASE_NOTES.md
+          fi
+          echo "📋 生成的 Release 说明："
+          cat RELEASE_NOTES.md
+
+      - name: Create and push tag
+        run: |
+          git tag ${{ github.event.inputs.release_tag }}
+          git push origin ${{ github.event.inputs.release_tag }}
+
+      - name: Download artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: ./artifacts
+
+      - name: Create GitHub Release (draft)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.release_tag }}
+          name: ${{ github.event.inputs.release_name || github.event.inputs.release_tag }}
+          body_path: RELEASE_NOTES.md
+          draft: true
+          prerelease: ${{ github.event.inputs.prerelease }}
+          files: ./artifacts/**/*.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Release summary
+        run: |
+          echo "🎉 Release 草稿创建成功！"
+          echo "  标签: ${{ github.event.inputs.release_tag }}"
+          echo "  名称: ${{ github.event.inputs.release_name || github.event.inputs.release_tag }}"
+          echo "  预发布: ${{ github.event.inputs.prerelease }}"
+          echo "🔗 查看地址: https://github.com/${{ github.repository }}/releases/tag/${{ github.event.inputs.release_tag }}"
